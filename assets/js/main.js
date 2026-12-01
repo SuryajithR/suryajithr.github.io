@@ -106,19 +106,30 @@ modalCloses.forEach(modalCLose => {
    })
 })
 
-/*==================== PORTFOLIO SWIPER  ====================*/
+
+/*==================== PORTFOLIO SWIPER ====================*/
 let swiperPorfolio = new Swiper('.portfolio__container', {
-   cssMode: true,
-   loop: true,
-   navigation: {
-      nextEl: '.swiper-button-next',
-      prevEl: '.swiper-button-prev',
-   },
-   pagination: {
-      el: '.swiper-pagination',
-      clickable: true,
-   },
-})
+    cssMode: true,
+    loop: true,
+    speed: 800,
+
+    autoplay: {
+        delay: 3000, // Automatically move every 3 seconds
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true,
+    },
+
+    navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+    },
+
+    pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+    },
+});
+
 
 /*==================== TESTIMONIAL ====================*/
 let swiperTestimonial = new Swiper('.testimonal__container', {
@@ -141,25 +152,37 @@ let swiperTestimonial = new Swiper('.testimonal__container', {
 
 
 /*==================== SCROLL SECTIONS ACTIVE LINK ====================*/
-const sections = document.querySelectorAll('section[id]')
 
-function scrollActive(){
-   const scrollY= window.pageYOffset
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav__menu a[href^="#"]');
 
-   sections.forEach(current => {
-      const sectionHeight = current.offsetHeight
-      const sectionTop = current.offsetTop - 50
-      const sectionId = current.getAttribute('id')
+function scrollActive() {
+   const scrollY = window.scrollY;
+   const headerHeight = document.querySelector('.header').offsetHeight;
 
-      if(scrollY > sectionTop && scrollY <= sectionTop + sectionHeight){
-         document.querySelector('.nav__menu a[href*=' + sectionId + ']').classList.add('active-link')
-      }else{
-         document.querySelector('.nav__menu a[href*=' + sectionId + ']').classList.remove('active-link')
+   let currentSection = '';
+
+   sections.forEach(section => {
+      const sectionTop = section.offsetTop - headerHeight - 100;
+      const sectionBottom = sectionTop + section.offsetHeight;
+
+      if (scrollY >= sectionTop && scrollY < sectionBottom) {
+         currentSection = section.id;
       }
-   })
+   });
+
+   navLinks.forEach(link => {
+      link.classList.remove('active-link');
+
+      if (link.getAttribute('href') === `#${currentSection}`) {
+         link.classList.add('active-link');
+      }
+   });
 }
 
-window.addEventListener('scroll', scrollActive)
+window.addEventListener('scroll', scrollActive);
+window.addEventListener('load', scrollActive);
+window.addEventListener('resize', scrollActive);
 
 /*==================== CHANGE BACKGROUND HEADER ====================*/
 function scrollHeader(){
@@ -213,3 +236,47 @@ themeButton.addEventListener('click', () => {
    localStorage.setItem('selected-icon', getCurrentIcon())
 
 })
+
+
+/*==================== QUALIFICATION TIMELINE PROGRESS ====================*/
+
+const qualificationTimeline = document.getElementById(
+   'qualificationTimeline'
+);
+
+const qualificationProgress = document.getElementById(
+   'qualificationProgress'
+);
+
+function updateQualificationProgress() {
+
+   if (!qualificationTimeline || !qualificationProgress) return;
+
+   const rect = qualificationTimeline.getBoundingClientRect();
+
+   const windowHeight = window.innerHeight;
+
+   const progress =
+      (windowHeight - rect.top) /
+      (windowHeight + rect.height);
+
+   const percentage = Math.min(
+      Math.max(progress * 100, 0),
+      100
+   );
+
+   qualificationProgress.style.width = percentage + '%';
+}
+
+window.addEventListener(
+   'scroll',
+   updateQualificationProgress,
+   { passive: true }
+);
+
+window.addEventListener(
+   'resize',
+   updateQualificationProgress
+);
+
+updateQualificationProgress();
