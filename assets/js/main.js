@@ -238,19 +238,19 @@ window.addEventListener('scroll', scrollUp)
 // })
 
 
+
 /*==================== DARK / LIGHT THEME ====================*/
 
 const themeButton = document.getElementById('theme-button');
 const darkTheme = 'dark-theme';
-const iconTheme = 'uil-moon';
 
 // Previously selected theme
 const selectedTheme = localStorage.getItem('selected-theme');
 
-// Restore saved theme
+// Restore saved theme; default to dark for new visitors
 if (selectedTheme === 'light') {
     document.body.classList.add(darkTheme);
-} else if (selectedTheme === 'dark') {
+} else {
     document.body.classList.remove(darkTheme);
 }
 
@@ -292,6 +292,7 @@ themeButton.addEventListener('click', () => {
     }, 650);
 
 });
+
 
 
 /*==================== QUALIFICATION TIMELINE PROGRESS ====================*/
