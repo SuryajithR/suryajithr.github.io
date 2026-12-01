@@ -2689,6 +2689,7 @@ img {
    border: 5px solid var(--first-color);
    border-radius: 50%;
    opacity: .8;
+   display: none !important;
 }
 
 .home__scroll {
