@@ -207,35 +207,91 @@ function scrollUp(){
 window.addEventListener('scroll', scrollUp)
 
 /*==================== DARK LIGHT THEME ====================*/
-const themeButton = document.getElementById('theme-button')
-const darkTheme = 'dark-theme'
-const iconTheme = 'uil-sun'
+// const themeButton = document.getElementById('theme-button')
+// const darkTheme = 'dark-theme'
+// const iconTheme = 'uil-sun'
 
-//Previously selected tpic (if user selected)
-const selectedTheme = localStorage.getItem('selected-theme')
-const selectedIcon = localStorage.getItem('selected-icon')
+// //Previously selected tpic (if user selected)
+// const selectedTheme = localStorage.getItem('selected-theme')
+// const selectedIcon = localStorage.getItem('selected-icon')
 
-//We obtain the current them that the interface has by validating the dark-them class
-const getCurrentTheme = () => document.body.classList.contains(darkTheme) ? 'dark' : 'light'
-const getCurrentIcon = () => themeButton.classList.contains(iconTheme) ? 'uil-moon' : 'uil-sun'
+// //We obtain the current them that the interface has by validating the dark-them class
+// const getCurrentTheme = () => document.body.classList.contains(darkTheme) ? 'dark' : 'light'
+// const getCurrentIcon = () => themeButton.classList.contains(iconTheme) ? 'uil-moon' : 'uil-sun'
 
-//we validade if the user previousl chose a topic
-if(selectedTheme){
-   //If the validadetion is fulfilled, we ask what the issue was to know if we activaed or deactivated the dark-theme
-   document.body.classList[selectedTheme === 'dark' ? 'add' : 'remove'](darkTheme)
-   themeButton.classList[selectedIcon === 'uil-moon' ? 'add' : 'remove'](iconTheme)
+// //we validade if the user previousl chose a topic
+// if(selectedTheme){
+//    //If the validadetion is fulfilled, we ask what the issue was to know if we activaed or deactivated the dark-theme
+//    document.body.classList[selectedTheme === 'dark' ? 'add' : 'remove'](darkTheme)
+//    themeButton.classList[selectedIcon === 'uil-moon' ? 'add' : 'remove'](iconTheme)
+// }
+
+// // Activate / deactivate the theme manually with the button
+// themeButton.addEventListener('click', () => {
+//    //Add or remove te dark / icon theme
+//    document.body.classList.toggle(darkTheme)
+//    themeButton.classList.toggle(iconTheme)
+//    //We save the theme and the current icon that the user chose
+//    localStorage.setItem('selected-theme', getCurrentTheme())
+//    localStorage.setItem('selected-icon', getCurrentIcon())
+
+// })
+
+
+/*==================== DARK / LIGHT THEME ====================*/
+
+const themeButton = document.getElementById('theme-button');
+const darkTheme = 'dark-theme';
+const iconTheme = 'uil-moon';
+
+// Previously selected theme
+const selectedTheme = localStorage.getItem('selected-theme');
+
+// Restore saved theme
+if (selectedTheme === 'light') {
+    document.body.classList.add(darkTheme);
+} else if (selectedTheme === 'dark') {
+    document.body.classList.remove(darkTheme);
 }
 
-// Activate / deactivate the theme manually with the button
-themeButton.addEventListener('click', () => {
-   //Add or remove te dark / icon theme
-   document.body.classList.toggle(darkTheme)
-   themeButton.classList.toggle(iconTheme)
-   //We save the theme and the current icon that the user chose
-   localStorage.setItem('selected-theme', getCurrentTheme())
-   localStorage.setItem('selected-icon', getCurrentIcon())
+// Update the icon according to the current theme
+function updateThemeIcon() {
+    const isLightMode = document.body.classList.contains(darkTheme);
 
-})
+    themeButton.classList.remove('uil-sun', 'uil-moon');
+    themeButton.classList.add(isLightMode ? 'uil-moon' : 'uil-sun');
+
+    themeButton.setAttribute(
+        'aria-label',
+        isLightMode ? 'Switch to dark mode' : 'Switch to light mode'
+    );
+}
+
+updateThemeIcon();
+
+// Theme button click
+themeButton.addEventListener('click', () => {
+
+    // Toggle theme
+    document.body.classList.toggle(darkTheme);
+
+    // Save selected theme
+    const currentTheme = document.body.classList.contains(darkTheme)
+        ? 'light'
+        : 'dark';
+
+    localStorage.setItem('selected-theme', currentTheme);
+
+    // Animate icon
+    themeButton.classList.add('theme-rotate');
+
+    updateThemeIcon();
+
+    setTimeout(() => {
+        themeButton.classList.remove('theme-rotate');
+    }, 650);
+
+});
 
 
 /*==================== QUALIFICATION TIMELINE PROGRESS ====================*/

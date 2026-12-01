@@ -3478,3 +3478,88 @@ img {
     color: var(--first-color);
     transform: translate(2px, -2px);
 }
+
+
+
+/* =========================================
+   SMOOTH DARK / LIGHT THEME TRANSITION
+========================================= */
+
+/* Smoothly animate theme-related properties */
+html,
+body,
+body * {
+    transition:
+        color 650ms ease,
+        background-color 650ms ease,
+        border-color 650ms ease,
+        box-shadow 650ms ease,
+        fill 650ms ease,
+        stroke 650ms ease;
+}
+
+/* Smooth page background transition */
+body {
+    transition: background-color 750ms ease,
+                color 750ms ease;
+}
+
+/* Theme toggle icon */
+.change-theme {
+    cursor: pointer;
+    transform-origin: center;
+    transition:
+        color 650ms ease,
+        transform 650ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.change-theme:hover {
+    transform: rotate(25deg);
+}
+
+/* Small rotation when switching themes */
+.change-theme.theme-rotate {
+    transform: rotate(180deg) scale(1.12);
+}
+
+/* Smooth header and navigation */
+.header,
+.nav,
+.nav__menu,
+.nav__link,
+.nav__logo {
+    transition:
+        background-color 650ms ease,
+        color 650ms ease,
+        box-shadow 650ms ease,
+        border-color 650ms ease;
+}
+
+/* Cards and content surfaces */
+.about__stat,
+.services__content2,
+.skills__categories .skills__header,
+.portfolio__visual,
+.contact__email-button,
+.home__announcement {
+    transition:
+        background-color 650ms ease,
+        color 650ms ease,
+        border-color 650ms ease,
+        box-shadow 650ms ease,
+        transform 300ms ease;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    html,
+    body,
+    body *,
+    .change-theme {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+
