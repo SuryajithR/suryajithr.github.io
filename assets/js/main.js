@@ -297,43 +297,134 @@ themeButton.addEventListener('click', () => {
 
 /*==================== QUALIFICATION TIMELINE PROGRESS ====================*/
 
-const qualificationTimeline = document.getElementById(
-   'qualificationTimeline'
-);
+// const qualificationTimeline = document.getElementById(
+//    'qualificationTimeline'
+// );
 
-const qualificationProgress = document.getElementById(
-   'qualificationProgress'
-);
+// const qualificationProgress = document.getElementById(
+//    'qualificationProgress'
+// );
 
-function updateQualificationProgress() {
+// function updateQualificationProgress() {
 
-   if (!qualificationTimeline || !qualificationProgress) return;
+//    if (!qualificationTimeline || !qualificationProgress) return;
 
-   const rect = qualificationTimeline.getBoundingClientRect();
+//    const rect = qualificationTimeline.getBoundingClientRect();
 
-   const windowHeight = window.innerHeight;
+//    const windowHeight = window.innerHeight;
 
-   const progress =
-      (windowHeight - rect.top) /
-      (windowHeight + rect.height);
+//    const progress =
+//       (windowHeight - rect.top) /
+//       (windowHeight + rect.height);
 
-   const percentage = Math.min(
-      Math.max(progress * 100, 0),
-      100
-   );
+//    const percentage = Math.min(
+//       Math.max(progress * 100, 0),
+//       100
+//    );
 
-   qualificationProgress.style.width = percentage + '%';
+//    qualificationProgress.style.width = percentage + '%';
+// }
+
+// window.addEventListener(
+//    'scroll',
+//    updateQualificationProgress,
+//    { passive: true }
+// );
+
+// window.addEventListener(
+//    'resize',
+//    updateQualificationProgress
+// );
+
+// updateQualificationProgress();
+
+
+
+/*==================== QUALIFICATION TIMELINE ANIMATION ====================*/
+
+const qualificationTimeline = document.getElementById('qualificationTimeline');
+const qualificationProgress = document.getElementById('qualificationProgress');
+
+if (qualificationTimeline && qualificationProgress) {
+
+    const timelineObserver = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                // Animate once when the section becomes visible
+                qualificationProgress.style.width = '88%';
+
+                // Stop observing after the animation starts
+                timelineObserver.unobserve(qualificationTimeline);
+            }
+
+        });
+
+    }, {
+        threshold: 0.25
+    });
+
+    timelineObserver.observe(qualificationTimeline);
 }
 
-window.addEventListener(
-   'scroll',
-   updateQualificationProgress,
-   { passive: true }
-);
 
-window.addEventListener(
-   'resize',
-   updateQualificationProgress
-);
+/*==================== ABOUT COUNTER ANIMATION ====================*/
 
-updateQualificationProgress();
+const aboutSection = document.querySelector('#about');
+const counters = document.querySelectorAll('.counter-value');
+
+let countersStarted = false;
+
+function animateCounters() {
+    if (countersStarted) return;
+
+    countersStarted = true;
+
+    counters.forEach(counter => {
+        const target = Number(counter.dataset.target);
+        const digits = Number(counter.dataset.digits) || 1;
+
+        const duration = 1800;
+        const startTime = performance.now();
+
+        // Show the starting value immediately
+        counter.textContent = String(0).padStart(digits, '0');
+
+        function updateCounter(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+
+            // Smooth ease-out animation
+            const easedProgress = 1 - Math.pow(1 - progress, 4);
+
+            const value = Math.round(easedProgress * target);
+
+            counter.textContent = String(value).padStart(digits, '0');
+
+            if (progress < 1) {
+                requestAnimationFrame(updateCounter);
+            } else {
+                counter.textContent = String(target).padStart(digits, '0');
+            }
+        }
+
+        requestAnimationFrame(updateCounter);
+    });
+}
+
+const aboutObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            animateCounters();
+            aboutObserver.disconnect();
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+if (aboutSection) {
+    aboutObserver.observe(aboutSection);
+}

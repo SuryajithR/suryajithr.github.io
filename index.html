@@ -183,33 +183,76 @@
                   
                </div>
 
-               <!-- Profile image -->
-               <div class="home__image-wrapper">
-                  <div class="home__image-glow"></div>
+                <!-- Profile image -->
+                <!-- OLD PROFILE IMAGE (kept commented out for easy restoration) -->
+                <!-- <div class="home__image-wrapper">
+                   <div class="home__image-glow"></div>
+                   <div class="home__image-frame">
+                      <svg class="home__blob" viewBox="0 0 200 187"
+                         xmlns="http://www.w3.org/2000/svg"
+                         xmlns:xlink="http://www.w3.org/1999/xlink">
+                         <mask id="mask0" mask-type="alpha">
+                            <path d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 165.547 130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 129.362C2.45775 97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 -0.149132 97.9666 0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z"/>
+                         </mask>
+                         <g mask="url(#mask0)">
+                            <path d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 165.547 130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 129.362C2.45775 97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 -0.149132 97.9666 0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z"/>
+                            <image class="home__blob-img" x="12" y="4" xlink:href="assets/img/perfil2.png"/>
+                         </g>
+                      </svg>
+                   </div>
+                   <div class="home__image-decoration"></div>
+                </div> -->
+               
 
-                  <div class="home__image-frame">
-                     <svg class="home__blob" viewBox="0 0 200 187"
-                        xmlns="http://www.w3.org/2000/svg"
-                        xmlns:xlink="http://www.w3.org/1999/xlink">
+                <!-- NEW PROFILE CARD DESIGN -->
+                <div class="home__image-wrapper hero__visual" aria-label="Profile card">
+                   <div class="hero__visual-glow" aria-hidden="true"></div>
 
-                        <mask id="mask0" mask-type="alpha">
-                           <path d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 165.547 130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 129.362C2.45775 97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 -0.149132 97.9666 0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z"/>
-                        </mask>
+                   <div class="hero__image-frame">
+                      <div class="hero__image-topline">
+                         <span>SR / PORTFOLIO</span>
+                         <span>01 — 04</span>
+                      </div>
 
-                        <g mask="url(#mask0)">
-                           <path d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 165.547 130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 129.362C2.45775 97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 -0.149132 97.9666 0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z"/>
+                      <!-- Uses the portrait already referenced by your old design. -->
+                      <img
+                         src="assets/img/perfil2.png"
+                         alt="Portrait of Suryajith R"
+                         class="hero__portrait"
+                      >
 
-                           <image class="home__blob-img"
-                              x="12" y="4"
-                              xlink:href="assets/img/perfil2.png"/>
-                        </g>
-                     </svg>
-                  </div>
+                      <div class="hero__image-caption">
+                         <span class="hero__caption-mark">✳</span>
+                         <span>Curious mind.<br>Builder at heart.</span>
+                      </div>
+                   </div>
 
-                  <div class="home__image-decoration"></div>
-               </div>
+                   <div class="hero__floating-card">
+                      <span class="hero__floating-icon">
+                         <i class="uil uil-code-branch"></i>
+                      </span>
+                      <span>
+                         <strong>20+ Projects</strong>
+                         <small>Built with curiosity</small>
+                      </span>
+                   </div>
+                      <!-- <div class="hero__floating-card">
+                      <span class="hero__floating-icon">
+                         <i class="uil uil-code-branch"></i>
+                      </span>
+                      <span>
+                         <strong>Code & Create</strong>
+                         <small>Turning ideas into apps</small>
+                      </span>
+                   </div> -->
 
-            </div>
+                   <div class="hero__orbit hero__orbit--one" aria-hidden="true"></div>
+                   <div class="hero__orbit hero__orbit--two" aria-hidden="true"></div>
+
+                   <span class="hero__location">
+                      BASED IN INDIA <i class="uil uil-location-point"></i>
+                   </span>
+                </div>
 
             <!-- Scroll indicator -->
             <div class="home__scroll">
@@ -260,35 +303,42 @@
 
                   <div class="about__stat">
                      <span class="about__stat-icon">
-                        <i class="uil uil-briefcase-alt"></i>
+                           <i class="uil uil-briefcase-alt"></i>
                      </span>
-                     <div>
-                        <h3 class="about__info-title">05<span>+</span></h3>
-                        <p class="about__info-name">Years of experience</p>
+                     <div class="about__stat-info">
+                           <h3 class="about__info-title">
+                              <span class="counter-value" data-target="5" data-digits="2">00</span><span>+</span>
+                           </h3>
+                           <p class="about__info-name">Years of experience</p>
                      </div>
                   </div>
 
                   <div class="about__stat">
                      <span class="about__stat-icon">
-                        <i class="uil uil-code-branch"></i>
+                           <i class="uil uil-code-branch"></i>
                      </span>
-                     <div>
-                        <h3 class="about__info-title">20<span>+</span></h3>
-                        <p class="about__info-name">Projects completed</p>
+                     <div class="about__stat-info">
+                           <h3 class="about__info-title">
+                              <span class="counter-value" data-target="20">0</span><span>+</span>
+                           </h3>
+                           <p class="about__info-name">Projects completed</p>
                      </div>
                   </div>
 
                   <div class="about__stat">
                      <span class="about__stat-icon">
-                        <i class="uil uil-building"></i>
+                           <i class="uil uil-building"></i>
                      </span>
-                     <div>
-                        <h3 class="about__info-title">01</h3>
-                        <p class="about__info-name">Company worked with</p>
+                     <div class="about__stat-info">
+                           <h3 class="about__info-title">
+                              <span class="counter-value" data-target="1" data-digits="2">01</span>
+                           </h3>
+                           <p class="about__info-name">Company worked with</p>
                      </div>
                   </div>
 
                </div>
+
 
             </div>
          </section>
