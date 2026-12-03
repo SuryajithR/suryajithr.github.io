@@ -4419,3 +4419,57 @@ body {
    pointer-events: none;
    transform: translateY(12px);
 }
+
+
+
+/* =====================================================
+   HERO TITLE — SMOOTH DIAGONAL REVEAL
+===================================================== */
+
+@keyframes srRevealTopLeft {
+    from {
+        clip-path: inset(0 100% 100% 0);
+        opacity: 0;
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+        opacity: 1;
+    }
+}
+
+@keyframes srRevealBottomLeft {
+    from {
+        clip-path: inset(100% 100% 0 0);
+        opacity: 0;
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+        opacity: 1;
+    }
+}
+
+/* Hi, I'm — top-left towards bottom-right */
+#home .home__intro {
+    display: block;
+    animation: srRevealTopLeft 1.5s
+        cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+/* Suryajith R. — bottom-left towards top-right */
+#home .home__name {
+    display: block;
+    animation: srRevealBottomLeft 1.5s
+        cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    #home .home__intro,
+    #home .home__name {
+        animation: none;
+        clip-path: none;
+        opacity: 1;
+    }
+}
