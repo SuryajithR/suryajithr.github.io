@@ -4972,7 +4972,8 @@ body {
   font-size: 17px;
   pointer-events: none;
   text-shadow: 0 0 8px var(--particle-color);
-  animation: festivalBurst 1.4s ease-out forwards;
+  /* animation: festivalBurst 1.4s ease-out forwards; */
+  animation: festivalBurst 3.0s ease-out forwards;
 }
 
 @keyframes festivalBurst {
