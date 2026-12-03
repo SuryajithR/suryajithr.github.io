@@ -949,3 +949,172 @@ if (aboutSection) {
    }
 
 })();
+
+
+
+
+/* =========================================
+   PORTFOLIO EASTER EGGS
+========================================= */
+
+(() => {
+    const messages = {
+        konami: {
+            title: 'Secret unlocked!',
+            text: 'You found the hidden developer achievement. Curiosity looks good on you.',
+            icon: '✦'
+        },
+        availability: {
+            title: 'Achievement unlocked!',
+            text: 'You discovered a little secret. Thanks for exploring my portfolio!',
+            icon: '🏆'
+        },
+        profile: {
+            title: 'A little more about me',
+            text: 'Behind every line of code is a curious mind and a lot of coffee.',
+            icon: '☕'
+        },
+        footer: {
+            title: 'You found the hidden note!',
+            text: 'Thanks for making it all the way down here. Keep exploring and stay curious.',
+            icon: '✦'
+        }
+    };
+
+    let toast;
+    let hideTimer;
+    let availabilityClicks = 0;
+    let footerClicks = 0;
+
+    function showSecret(type) {
+        const message = messages[type];
+        if (!message) return;
+
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.className = 'sr-secret-toast';
+            toast.setAttribute('role', 'status');
+            toast.setAttribute('aria-live', 'polite');
+            document.body.appendChild(toast);
+        }
+
+        toast.innerHTML = `
+            <span class="sr-secret-icon">${message.icon}</span>
+            <strong>${message.title}</strong>
+            <p>${message.text}</p>
+        `;
+
+        toast.classList.add('is-visible');
+
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+            toast.classList.remove('is-visible');
+        }, 4000);
+    }
+
+    // 1. Konami code: ↑ ↑ ↓ ↓ ← → ← → B A
+    const konamiSequence = [
+        'ArrowUp', 'ArrowUp',
+        'ArrowDown', 'ArrowDown',
+        'ArrowLeft', 'ArrowRight',
+        'ArrowLeft', 'ArrowRight',
+    ];
+
+    let konamiPosition = 0;
+
+    document.addEventListener('keydown', (event) => {
+        // Don't trigger while typing in an input or terminal.
+        if (
+            event.target.matches('input, textarea, select') ||
+            event.target.isContentEditable
+        ) return;
+
+        const key = event.key.length === 1
+            ? event.key.toLowerCase()
+            : event.key;
+
+        if (key === konamiSequence[konamiPosition]) {
+            konamiPosition++;
+
+            if (konamiPosition === konamiSequence.length) {
+                showSecret('konami');
+                konamiPosition = 0;
+            }
+        } else {
+            konamiPosition = key === konamiSequence[0] ? 1 : 0;
+        }
+    });
+
+    // 2. Click the hero availability indicator five times.
+    const availability = document.querySelector('#home .home__status-dot');
+
+    availability?.addEventListener('click', () => {
+        availabilityClicks++;
+
+        if (availabilityClicks >= 5) {
+            showSecret('availability');
+            availabilityClicks = 0;
+        }
+    });
+
+    // 3. Double-click the profile card.
+    const profileCard = document.querySelector('.hero__image-frame');
+
+    profileCard?.addEventListener('dblclick', () => {
+        showSecret('profile');
+    });
+
+    // 4. Click the footer copyright five times.
+    const copyright = document.querySelector('.footer__copy');
+
+    copyright?.addEventListener('click', () => {
+        footerClicks++;
+
+        if (footerClicks >= 5) {
+            showSecret('footer');
+            footerClicks = 0;
+        }
+    });
+})();
+
+
+
+/* =====================================================
+   SEASONAL GREETING + TERMINAL VISIBILITY
+   Both disappear together when scrolling past the hero.
+===================================================== */
+
+(() => {
+    const heroSection = document.getElementById('home');
+    const terminalButton = document.getElementById('sr-terminal-open');
+    const seasonalGreeting = document.querySelector('.seasonal-greeting');
+
+    if (!heroSection || !terminalButton) return;
+
+    function updateFloatingVisibility() {
+
+        const heroBottom = heroSection.getBoundingClientRect().bottom;
+        const hidePoint = window.innerHeight * 0.85;
+
+        const shouldHide = heroBottom <= hidePoint;
+
+        // Hide/show terminal button
+        terminalButton.classList.toggle('is-hidden', shouldHide);
+
+        // Hide/show seasonal greeting at exactly the same time
+        if (seasonalGreeting) {
+            seasonalGreeting.classList.toggle('is-hidden', shouldHide);
+        }
+    }
+
+    // Check immediately when page loads
+    updateFloatingVisibility();
+
+    // Update while scrolling or resizing
+    window.addEventListener('scroll', updateFloatingVisibility, {
+        passive: true
+    });
+
+    window.addEventListener('resize', updateFloatingVisibility);
+
+})();
