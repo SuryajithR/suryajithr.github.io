@@ -4772,7 +4772,8 @@ body {
 .seasonal-greeting__title {
     margin: 0;
     color: var(--first-color);
-    font-size: 10px;
+    /* font-size: 10px; */
+    font-size: 13px;
     font-weight: 700;
     letter-spacing: 1.5px;
 }
@@ -4780,7 +4781,8 @@ body {
 .seasonal-greeting__message {
     margin: 0;
     color: var(--text-color);
-    font-size: 10px;
+    /* font-size: 10px; */
+    font-size: 12px;
     line-height: 1.5;
 }
 
@@ -4913,4 +4915,83 @@ body {
     .hero__floating-card {
         display: none !important;
     }
+}
+
+
+/* Fireworks celebration */
+.fireworks-burst {
+    position: fixed;
+    z-index: 9999;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: fireworksBurst 900ms ease-out forwards;
+}
+
+@keyframes fireworksBurst {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) scale(.25);
+    }
+}
+
+.seasonal-greeting {
+    cursor: pointer;
+}
+
+.seasonal-greeting:focus-visible {
+    outline: 2px solid var(--first-color);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fireworks-burst {
+        animation: none;
+        display: none;
+    }
+}
+
+
+
+/* FESTIVAL PARTICLES */
+.festival-particle {
+  position: fixed;
+  z-index: 9999;
+  width: 12px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--particle-color);
+  font-size: 17px;
+  pointer-events: none;
+  text-shadow: 0 0 8px var(--particle-color);
+  animation: festivalBurst 1.4s ease-out forwards;
+}
+
+@keyframes festivalBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(.5) rotate(0deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate(var(--x), var(--y))
+      scale(1.3)
+      rotate(180deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festival-particle {
+    display: none !important;
+  }
 }
