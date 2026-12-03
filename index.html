@@ -131,7 +131,7 @@
                   </span>
 
                   <h1 class="home__title">
-                     Hi, I'm
+                      <span class="home__intro">Hi, I'm</span>
                      <span class="home__name">Suryajith R<span class="home__title-dot">.</span></span>
                   </h1>
 
@@ -1365,6 +1365,116 @@
 
          </div>
       </footer>
+
+      <!--==================== DEVELOPER TERMINAL ====================-->
+
+      <button
+         class="sr-terminal-trigger"
+         id="sr-terminal-open"
+         type="button"
+         aria-label="Open developer terminal"
+         aria-haspopup="dialog"
+         aria-controls="sr-terminal-modal">
+
+         <i class="uil uil-terminal"></i>
+         <span>Open Terminal</span>
+         <kbd>↵</kbd>
+      </button>
+
+      <div
+         class="sr-terminal-overlay"
+         id="sr-terminal-modal"
+         aria-hidden="true">
+
+         <section
+            class="sr-terminal-window"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="sr-terminal-title">
+
+            <header class="sr-terminal-header">
+
+               <div class="sr-terminal-heading">
+                  <span class="sr-terminal-status"></span>
+                  <div>
+                     <h2 id="sr-terminal-title">SR Terminal</h2>
+                     <small>Interactive portfolio terminal</small>
+                  </div>
+               </div>
+
+               <div class="sr-terminal-controls">
+                  <span class="sr-terminal-mode">LOCAL SESSION</span>
+                  <button
+                     type="button"
+                     id="sr-terminal-close"
+                     aria-label="Close terminal">
+                     <i class="uil uil-times"></i>
+                  </button>
+               </div>
+
+            </header>
+
+            <div class="sr-terminal-toolbar">
+               <span><i class="uil uil-circle"></i></span>
+               <span><i class="uil uil-circle"></i></span>
+               <span><i class="uil uil-circle"></i></span>
+               <span class="sr-terminal-path">~/suryajith/portfolio</span>
+            </div>
+
+            <div
+               class="sr-terminal-output"
+               id="sr-terminal-output"
+               role="log"
+               aria-live="polite"
+               aria-relevant="additions">
+
+               <div class="sr-terminal-welcome">
+                  <pre class="sr-terminal-art">  
+       ____  ____
+      / ___||  _ \
+      \___ \| |_) |
+      ___) |  _ <
+      |____/|_| \_\ </pre>
+
+                  <p>Welcome to Suryajith's interactive terminal.</p>
+                  <p>Explore my portfolio using commands.</p>
+                  <p>Type <strong>help</strong> to see available commands.</p>
+               </div>
+
+            </div>
+
+            <form class="sr-terminal-input-row" id="sr-terminal-form">
+
+               <label for="sr-terminal-input">
+                  <span class="sr-terminal-user">visitor@sr</span>
+                  <span class="sr-terminal-separator">:</span>
+                  <span class="sr-terminal-directory">~</span>
+                  <span class="sr-terminal-prompt">$</span>
+               </label>
+
+               <input
+                  id="sr-terminal-input"
+                  type="text"
+                  placeholder="Type a command..."
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  enterkeyhint="send">
+
+               <button type="submit" aria-label="Run command">
+                  <i class="uil uil-arrow-right"></i>
+               </button>
+
+            </form>
+
+            <footer class="sr-terminal-footer">
+               <span><i class="uil uil-circle"></i> System ready</span>
+               <span>Type <kbd>help</kbd> for commands</span>
+            </footer>
+
+         </section>
+      </div>
+
 
 
       <!--==================== SCROLL TOP ====================-->

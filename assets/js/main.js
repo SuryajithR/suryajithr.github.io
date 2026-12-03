@@ -428,3 +428,524 @@ const aboutObserver = new IntersectionObserver((entries) => {
 if (aboutSection) {
     aboutObserver.observe(aboutSection);
 }
+
+
+
+
+/* =====================================================
+   SR DEVELOPER TERMINAL
+   Independent interaction module
+===================================================== */
+
+(() => {
+   const trigger = document.getElementById('sr-terminal-open');
+   const modal = document.getElementById('sr-terminal-modal');
+   const closeButton = document.getElementById('sr-terminal-close');
+   const form = document.getElementById('sr-terminal-form');
+   const input = document.getElementById('sr-terminal-input');
+   const output = document.getElementById('sr-terminal-output');
+
+   if (!trigger || !modal || !closeButton || !form || !input || !output) {
+      return;
+   }
+
+   let commandHistory = [];
+   let historyIndex = 0;
+   let previousFocus = null;
+   let previousOverflow = '';
+
+   /* Available commands */
+   const commands = [
+      'help',
+      'whoami',
+      'about',
+      'skills',
+      'projects',
+      'blogs',
+      'contact',
+      'socials',
+      'theme',
+      'dark',
+      'light',
+      'date',
+      'clear'
+   ];
+
+   /* =====================================================
+      SAFE TERMINAL OUTPUT
+   ===================================================== */
+
+   function printLine(content, className = 'sr-terminal-response') {
+      const line = document.createElement('p');
+
+      line.className = className;
+      line.textContent = content;
+
+      output.appendChild(line);
+      output.scrollTop = output.scrollHeight;
+   }
+
+   function printCommand(command) {
+      const line = document.createElement('p');
+      line.className = 'sr-terminal-command';
+
+      const prefix = document.createElement('span');
+      prefix.textContent = 'visitor@sr:~$ ';
+
+      const value = document.createElement('span');
+      value.textContent = command;
+
+      line.append(prefix, value);
+      output.appendChild(line);
+
+      output.scrollTop = output.scrollHeight;
+   }
+
+   /* =====================================================
+      NAVIGATION
+   ===================================================== */
+
+   function navigateTo(section) {
+      closeTerminal();
+
+      window.location.hash = section;
+   }
+
+   /* =====================================================
+      OPEN TERMINAL
+   ===================================================== */
+
+   function openTerminal() {
+      previousFocus = document.activeElement;
+      previousOverflow = document.body.style.overflow;
+
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+
+      document.body.style.overflow = 'hidden';
+
+      trigger.setAttribute('aria-expanded', 'true');
+
+      requestAnimationFrame(() => {
+         input.focus();
+      });
+   }
+
+   /* =====================================================
+      CLOSE TERMINAL
+   ===================================================== */
+
+   function closeTerminal() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+
+      document.body.style.overflow = previousOverflow;
+
+      trigger.setAttribute('aria-expanded', 'false');
+
+      if (previousFocus && typeof previousFocus.focus === 'function') {
+         previousFocus.focus();
+      } else {
+         trigger.focus();
+      }
+   }
+
+   /* =====================================================
+      HELP COMMAND
+   ===================================================== */
+
+   function showHelp() {
+      printLine('Available commands:');
+
+      commands.forEach(command => {
+         printLine('  ' + command);
+      });
+
+      printLine('');
+      // printLine('Theme commands:');
+      // printLine('  theme         - Show current theme');
+      // printLine('  theme dark    - Switch to dark mode');
+      // printLine('  theme light   - Switch to light mode');
+      // printLine('  theme toggle  - Toggle current theme');
+      // printLine('  dark          - Dark mode shortcut');
+      // printLine('  light         - Light mode shortcut');
+      printLine('  theme, theme-dark, theme-light');
+      // printLine('  theme dark');
+      // printLine('  theme light');
+      printLine('  theme-toggle');
+      // printLine('  dark');
+      // printLine('  light');
+
+      printLine('');
+      printLine('Tip: Use the up/down arrow keys to browse command history.');
+   }
+
+   /* =====================================================
+      THEME MANAGEMENT
+      Reuses existing website theme system
+   ===================================================== */
+
+   function changeTheme(targetTheme) {
+
+      if (!['dark', 'light'].includes(targetTheme)) {
+         printLine(
+            'Invalid theme. Use: theme dark | theme light | theme toggle',
+            'sr-terminal-response sr-terminal-error'
+         );
+         return;
+      }
+
+      const isLight = targetTheme === 'light';
+
+      // Apply existing website theme class
+      document.body.classList.toggle('dark-theme', isLight);
+
+      // Save selected theme
+      localStorage.setItem(
+         'selected-theme',
+         isLight ? 'light' : 'dark'
+      );
+
+      // Synchronize existing theme button icon
+      const themeButton = document.getElementById('theme-button');
+
+      if (themeButton) {
+
+         themeButton.classList.remove('uil-sun', 'uil-moon');
+
+         themeButton.classList.add(
+            isLight ? 'uil-moon' : 'uil-sun'
+         );
+
+         themeButton.setAttribute(
+            'aria-label',
+            isLight ? 'Switch to dark mode' : 'Switch to light mode'
+         );
+      }
+
+      printLine(
+         `Theme successfully switched to ${targetTheme.toUpperCase()} mode.`
+      );
+   }
+
+   /* =====================================================
+      COMMAND EXECUTION
+   ===================================================== */
+
+   function executeCommand(rawCommand) {
+
+      const parts = rawCommand.trim().split(/\s+/);
+      const command = (parts[0] || '').toLowerCase();
+
+      if (!command) return;
+
+      printCommand(rawCommand);
+
+      switch (command) {
+
+         /* HELP */
+
+         case 'help':
+            showHelp();
+            break;
+
+         /* VISITOR INFORMATION */
+
+         case 'whoami':
+            printLine('Visitor exploring Suryajith R\'s portfolio.');
+            printLine('Session: Local portfolio terminal.');
+            break;
+
+         /* ABOUT */
+
+         case 'about':
+            printLine('Suryajith R — IT Analyst & Software Developer.');
+            printLine('MCA graduate, passionate about building digital experiences.');
+            navigateTo('about');
+            break;
+
+         /* SKILLS */
+
+         case 'skills':
+            printLine('Exploring technical skills...');
+            printLine('MERN Stack, HTML, CSS, JavaScript, Angular, Java, Python, Django, SQL and MongoDB.');
+            navigateTo('skills');
+            break;
+
+         /* PROJECTS */
+
+         case 'projects':
+         case 'portfolio':
+            printLine('Loading portfolio projects...');
+            navigateTo('portfolio');
+            break;
+
+         /* BLOGS */
+
+         case 'blogs':
+            printLine('Opening the blogs section...');
+            navigateTo('blogs');
+            break;
+
+         /* CONTACT */
+
+         case 'contact':
+            printLine('Opening contact information...');
+            navigateTo('contact');
+            break;
+
+         /* SOCIAL LINKS */
+
+         case 'socials':
+            printLine('Find me on:');
+            printLine('LinkedIn: linkedin.com/in/suryajithr/');
+            printLine('GitHub: github.com/SuryajithR');
+            printLine('X: twitter.com/suryajith_r_');
+            break;
+
+         /* THEME COMMANDS */
+
+         case 'theme': {
+
+            const requestedTheme = (parts[1] || '').toLowerCase();
+
+            if (!requestedTheme) {
+
+               const currentTheme =
+                  document.body.classList.contains('dark-theme')
+                     ? 'LIGHT'
+                     : 'DARK';
+
+               printLine(`Current theme: ${currentTheme}`);
+               printLine('Usage: theme dark | theme light | theme toggle');
+
+               break;
+            }
+
+            if (requestedTheme === 'toggle') {
+
+               const targetTheme =
+                  document.body.classList.contains('dark-theme')
+                     ? 'dark'
+                     : 'light';
+
+               changeTheme(targetTheme);
+
+            } else {
+
+               changeTheme(requestedTheme);
+
+            }
+
+            break;
+         }
+
+         /* DARK MODE SHORTCUT */
+
+         case 'dark':
+            changeTheme('dark');
+            break;
+
+         /* LIGHT MODE SHORTCUT */
+
+         case 'light':
+            changeTheme('light');
+            break;
+
+         /* DATE */
+
+         case 'date':
+            printLine(new Date().toLocaleString());
+            break;
+
+         /* CLEAR */
+
+         case 'clear':
+            output.replaceChildren();
+            break;
+
+         /* UNKNOWN COMMAND */
+
+         default:
+            printLine(
+               `Command not found: ${command}. Type "help" for available commands.`,
+               'sr-terminal-response sr-terminal-error'
+            );
+      }
+
+      output.scrollTop = output.scrollHeight;
+   }
+
+   /* =====================================================
+      OPEN / CLOSE EVENTS
+   ===================================================== */
+
+   trigger.addEventListener('click', openTerminal);
+
+   closeButton.addEventListener('click', closeTerminal);
+
+   /* Close when clicking outside terminal window */
+
+   modal.addEventListener('click', event => {
+
+      if (event.target === modal) {
+         closeTerminal();
+      }
+
+   });
+
+   /* =====================================================
+      KEYBOARD SHORTCUTS
+   ===================================================== */
+
+   document.addEventListener('keydown', event => {
+
+      if (!modal.classList.contains('is-open')) return;
+
+      /* Escape to close */
+
+      if (event.key === 'Escape') {
+         event.preventDefault();
+         closeTerminal();
+         return;
+      }
+
+      /* Keep keyboard focus inside dialog */
+
+      if (event.key === 'Tab') {
+
+         const focusable = modal.querySelectorAll(
+            'button:not(:disabled), input:not(:disabled)'
+         );
+
+         const first = focusable[0];
+         const last = focusable[focusable.length - 1];
+
+         if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+
+         } else if (
+            !event.shiftKey &&
+            document.activeElement === last
+         ) {
+            event.preventDefault();
+            first.focus();
+         }
+      }
+
+   });
+
+   /* =====================================================
+      FORM SUBMISSION
+   ===================================================== */
+
+   form.addEventListener('submit', event => {
+
+      event.preventDefault();
+
+      const command = input.value.trim();
+
+      if (!command) return;
+
+      commandHistory.push(command);
+
+      historyIndex = commandHistory.length;
+
+      executeCommand(command);
+
+      input.value = '';
+
+      if (modal.classList.contains('is-open')) {
+         input.focus();
+      }
+
+   });
+
+   /* =====================================================
+      COMMAND HISTORY
+   ===================================================== */
+
+   input.addEventListener('keydown', event => {
+
+      if (event.key === 'ArrowUp') {
+
+         event.preventDefault();
+
+         if (historyIndex > 0) {
+
+            historyIndex--;
+
+            input.value = commandHistory[historyIndex];
+
+         }
+
+      }
+
+      if (event.key === 'ArrowDown') {
+
+         event.preventDefault();
+
+         if (historyIndex < commandHistory.length - 1) {
+
+            historyIndex++;
+
+            input.value = commandHistory[historyIndex];
+
+         } else {
+
+            historyIndex = commandHistory.length;
+
+            input.value = '';
+
+         }
+
+      }
+
+   });
+
+   /* =====================================================
+      TERMINAL LAUNCHER VISIBILITY
+      Visible only in Hero section
+      Disappears before next section enters
+   ===================================================== */
+
+   const heroSection = document.getElementById('home');
+
+   if (heroSection) {
+
+      function updateTerminalVisibility() {
+
+         const heroBottom =
+            heroSection.getBoundingClientRect().bottom;
+
+         // Adjust this value to control disappearance timing
+         const hidePoint = window.innerHeight * 0.85;
+
+         trigger.classList.toggle(
+            'is-hidden',
+            heroBottom <= hidePoint
+         );
+
+      }
+
+      window.addEventListener(
+         'scroll',
+         updateTerminalVisibility,
+         { passive: true }
+      );
+
+      window.addEventListener(
+         'resize',
+         updateTerminalVisibility
+      );
+
+      updateTerminalVisibility();
+
+   } else {
+
+      trigger.classList.add('is-hidden');
+
+   }
+
+})();
