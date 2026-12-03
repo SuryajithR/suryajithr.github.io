@@ -84,6 +84,47 @@
  
       <!--==================== HOME ====================-->
       <section class="home section" id="home">
+
+      <!-- =========================================
+         SEASONAL HANGER
+         EDIT THIS SECTION FOR EACH OCCASION
+         To remove: delete this entire <aside>
+      ========================================== -->
+
+      <!-- <aside class="seasonal-hanger" aria-label="Seasonal announcement">
+         <div class="seasonal-hanger__thread"></div>
+         <div class="seasonal-hanger__ring"></div>
+
+         <div class="seasonal-hanger__ribbon">
+            <span class="seasonal-hanger__sparkle">✦</span>
+            <span class="seasonal-hanger__eyebrow">WELCOME</span>
+            <h3>2027</h3>
+            <span class="seasonal-hanger__divider"></span>
+            <p>NEW<br>BEGINNINGS</p>
+            <span class="seasonal-hanger__bottom">✧</span>
+            
+         </div>
+
+         <div class="seasonal-hanger__message">
+            <span class="seasonal-hanger__line"></span>
+            <span class="seasonal-hanger__dot"></span>
+            <span>DREAM</span>
+
+            <span class="seasonal-hanger__line"></span>
+            <span class="seasonal-hanger__dot"></span>
+            <span>BUILD</span>
+
+            <span class="seasonal-hanger__line"></span>
+            <span class="seasonal-hanger__dot"></span>
+            <span>GROW</span>
+
+            <span class="seasonal-hanger__line"></span>
+            <span class="seasonal-hanger__dot"></span>
+         </div>
+
+      </aside> -->
+      <!-- END SEASONAL HANGER -->
+
          <div class="home__container container">
             <!-- <a href="javascript:void(0)" class="home__announcement">
                <span class="home__announcement-icon">
@@ -126,7 +167,13 @@
                <div class="home__data">
 
                   <span class="home__eyebrow">
-                     <span class="home__status-dot"></span>
+                     <!-- <span class="home__status-dot"></span> -->
+                      <span
+                        class="home__status-dot"
+                        role="button"
+                        tabindex="0"
+                        aria-label="A hidden portfolio surprise">
+                     </span>
                      AVAILABLE FOR WORK
                   </span>
 
@@ -1365,6 +1412,49 @@
 
          </div>
       </footer>
+
+                        <!-- =====================================================
+                     SEASONAL GREETING — EASY FESTIVAL UPDATE
+
+                     PURPOSE:
+                     Displays a small festival greeting in the hero section.
+
+                     TO ENABLE:
+                     Keep the section as it is.
+
+                     TO DISABLE:
+                     Add the HTML attribute hidden to the <aside> tag.
+
+                     TO CHANGE FESTIVAL:
+                     1. Change the icon.
+                     2. Change the festival heading.
+                     3. Change the greeting message.
+
+                     No CSS or JavaScript changes are needed.
+                  ====================================================== -->
+
+                  <aside class="seasonal-greeting" aria-label="Seasonal greeting">
+
+                     <!-- FESTIVAL ICON: Change this for each occasion -->
+                     <span class="seasonal-greeting__icon" aria-hidden="true">✦</span>
+
+                     <div class="seasonal-greeting__content">
+
+                        <!-- FESTIVAL TITLE: Edit this text -->
+                        <h3 class="seasonal-greeting__title">
+                              HAPPY NEW YEAR 2027
+                        </h3>
+
+                        <!-- FESTIVAL MESSAGE: Edit this text -->
+                        <p class="seasonal-greeting__message">
+                              Here's to fresh starts and exciting possibilities.
+                        </p>
+
+                     </div>
+
+                  </aside>
+
+                  <!-- END SEASONAL GREETING -->
 
       <!--==================== DEVELOPER TERMINAL ====================-->
 
