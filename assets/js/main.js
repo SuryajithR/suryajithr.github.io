@@ -1123,19 +1123,52 @@ if (aboutSection) {
 
 
 /* FESTIVAL GREETING ANIMATIONS */
+
 // (() => {
 //   const greeting = document.querySelector('.seasonal-greeting');
 //   if (!greeting) return;
 
-//   // CHANGE THESE SETTINGS FOR EACH FESTIVAL
 //   const festival = {
-//     effect: 'fireworks',
 //     symbols: ['✦', '✧', '✺'],
 //     colors: ['#a995ff', '#ffd166', '#ffffff', '#8b7cff'],
-//     interval: 5000
+//     interval: 7000
 //   };
 
+//   let fireworksTimer = null;
+
+//   function isGreetingVisible() {
+//     const style = window.getComputedStyle(greeting);
+//     const rect = greeting.getBoundingClientRect();
+
+//     return (
+//       !greeting.classList.contains('is-hidden') &&
+//       style.display !== 'none' &&
+//       style.visibility !== 'hidden' &&
+//       Number(style.opacity) > 0.1 &&
+//       rect.width > 0 &&
+//       rect.height > 0 &&
+//       rect.bottom > 0 &&
+//       rect.top < window.innerHeight
+//     );
+//   }
+
+//   function stopFireworks() {
+//     if (fireworksTimer !== null) {
+//       clearInterval(fireworksTimer);
+//       fireworksTimer = null;
+//     }
+
+//     document.querySelectorAll('.festival-particle').forEach(particle => {
+//       particle.remove();
+//     });
+//   }
+
 //   function launchCelebration() {
+//     if (!isGreetingVisible()) {
+//       stopFireworks();
+//       return;
+//     }
+
 //     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
 //     const rect = greeting.getBoundingClientRect();
@@ -1176,6 +1209,36 @@ if (aboutSection) {
 //     });
 //   }
 
-//   launchCelebration();
-//   setInterval(launchCelebration, festival.interval);
+//   function startFireworks() {
+//     if (!isGreetingVisible() || fireworksTimer !== null) return;
+
+//     launchCelebration();
+//     fireworksTimer = setInterval(launchCelebration, festival.interval);
+//   }
+
+//   function syncFireworks() {
+//     if (isGreetingVisible()) {
+//       startFireworks();
+//     } else {
+//       stopFireworks();
+//     }
+//   }
+
+//   // Watch for card visibility changes
+//   const observer = new MutationObserver(syncFireworks);
+
+//   observer.observe(greeting, {
+//     attributes: true,
+//     attributeFilter: ['class', 'style']
+//   });
+
+//   // Check whenever the user scrolls or resizes the page
+//   window.addEventListener('scroll', syncFireworks, { passive: true });
+//   window.addEventListener('resize', syncFireworks);
+
+//   // Check after CSS visibility transitions finish
+//   greeting.addEventListener('transitionend', syncFireworks);
+
+//   // Initial check
+//   syncFireworks();
 // })();
