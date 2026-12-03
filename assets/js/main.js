@@ -1123,59 +1123,59 @@ if (aboutSection) {
 
 
 /* FESTIVAL GREETING ANIMATIONS */
-(() => {
-  const greeting = document.querySelector('.seasonal-greeting');
-  if (!greeting) return;
+// (() => {
+//   const greeting = document.querySelector('.seasonal-greeting');
+//   if (!greeting) return;
 
-  // CHANGE THESE SETTINGS FOR EACH FESTIVAL
-  const festival = {
-    effect: 'fireworks',
-    symbols: ['✦', '✧', '✺'],
-    colors: ['#a995ff', '#ffd166', '#ffffff', '#8b7cff'],
-    interval: 5000
-  };
+//   // CHANGE THESE SETTINGS FOR EACH FESTIVAL
+//   const festival = {
+//     effect: 'fireworks',
+//     symbols: ['✦', '✧', '✺'],
+//     colors: ['#a995ff', '#ffd166', '#ffffff', '#8b7cff'],
+//     interval: 5000
+//   };
 
-  function launchCelebration() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+//   function launchCelebration() {
+//     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const rect = greeting.getBoundingClientRect();
+//     const rect = greeting.getBoundingClientRect();
 
-    const positions = [
-      { x: rect.left + rect.width * 0.25, y: rect.top - 8 },
-      { x: rect.left + rect.width * 0.5, y: rect.top - 22 },
-      { x: rect.left + rect.width * 0.75, y: rect.top - 8 }
-    ];
+//     const positions = [
+//       { x: rect.left + rect.width * 0.25, y: rect.top - 8 },
+//       { x: rect.left + rect.width * 0.5, y: rect.top - 22 },
+//       { x: rect.left + rect.width * 0.75, y: rect.top - 8 }
+//     ];
 
-    positions.forEach((position, burstIndex) => {
-      for (let i = 0; i < 20; i++) {
-        const particle = document.createElement('span');
-        particle.className = 'festival-particle';
+//     positions.forEach((position, burstIndex) => {
+//       for (let i = 0; i < 20; i++) {
+//         const particle = document.createElement('span');
+//         particle.className = 'festival-particle';
 
-        const angle = (Math.PI * 2 * i) / 20;
-        const distance = 45 + Math.random() * 45;
+//         const angle = (Math.PI * 2 * i) / 20;
+//         const distance = 45 + Math.random() * 45;
 
-        particle.textContent =
-          festival.symbols[i % festival.symbols.length];
+//         particle.textContent =
+//           festival.symbols[i % festival.symbols.length];
 
-        particle.style.left = `${position.x}px`;
-        particle.style.top = `${position.y}px`;
+//         particle.style.left = `${position.x}px`;
+//         particle.style.top = `${position.y}px`;
 
-        particle.style.setProperty('--x', `${Math.cos(angle) * distance}px`);
-        particle.style.setProperty('--y', `${Math.sin(angle) * distance}px`);
-        particle.style.setProperty(
-          '--particle-color',
-          festival.colors[(i + burstIndex) % festival.colors.length]
-        );
+//         particle.style.setProperty('--x', `${Math.cos(angle) * distance}px`);
+//         particle.style.setProperty('--y', `${Math.sin(angle) * distance}px`);
+//         particle.style.setProperty(
+//           '--particle-color',
+//           festival.colors[(i + burstIndex) % festival.colors.length]
+//         );
 
-        document.body.appendChild(particle);
+//         document.body.appendChild(particle);
 
-        particle.addEventListener('animationend', () => {
-          particle.remove();
-        }, { once: true });
-      }
-    });
-  }
+//         particle.addEventListener('animationend', () => {
+//           particle.remove();
+//         }, { once: true });
+//       }
+//     });
+//   }
 
-  launchCelebration();
-  setInterval(launchCelebration, festival.interval);
-})();
+//   launchCelebration();
+//   setInterval(launchCelebration, festival.interval);
+// })();
