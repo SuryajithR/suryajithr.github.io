@@ -2924,6 +2924,22 @@ img {
 }
 
 /*==================== HOME ANNOUNCEMENT ====================*/
+.home__announcement_01 {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    max-width: 100%;
+    padding: .55rem .8rem;
+    margin: .8rem 0;
+    border: 1px solid rgba(128, 101, 232, .25);
+    border-radius: .75rem;
+    background: rgba(128, 101, 232, .07);
+    text-decoration: none;
+    cursor: default; 
+    transition: background-color .3s ease, border-color .3s ease,
+                transform .3s ease;
+}
+
 .home__announcement {
     display: inline-flex;
     align-items: center;
@@ -2935,7 +2951,7 @@ img {
     border-radius: .75rem;
     background: rgba(128, 101, 232, .07);
     text-decoration: none;
-    cursor: pointer;
+    cursor: pointer; 
     transition: background-color .3s ease, border-color .3s ease,
                 transform .3s ease;
 }
@@ -2980,6 +2996,16 @@ img {
     transform: translateY(-2px);
 }
 .home__announcement:hover .announcement__arrow {
+    color: var(--first-color);
+    transform: translate(2px, -2px);
+}
+
+.home__announcement_01:hover {
+    border-color: var(--first-color);
+    background: rgba(128, 101, 232, .12);
+    transform: translateY(-2px);
+}
+.home__announcement_01:hover .announcement__arrow {
     color: var(--first-color);
     transform: translate(2px, -2px);
 }
