@@ -5048,7 +5048,7 @@ body {
 /* Large desktop: approximately Chrome 125% feel */
 @media screen and (min-width: 1440px) {
     .home__content {
-        transform: scale(1.25);
+        transform: scale(1.12); /* old value 1.25*/
         transform-origin: center center;
     }
 }
@@ -5056,7 +5056,7 @@ body {
 /* Smaller desktop: prevent content from overflowing */
 @media screen and (min-width: 1024px) and (max-width: 1439px) {
     .home__content {
-        transform: scale(1.1);
+        transform: scale(0.95); /* old value 1.1*/
         transform-origin: center center;
     }
 }
