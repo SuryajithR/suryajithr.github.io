@@ -85,6 +85,244 @@
       <!--==================== HOME ====================-->
       <section class="home section" id="home">
 
+            <!-- Technology network background mural -->
+      <svg class="home__network-pattern"
+         viewBox="0 0 600 900"
+         preserveAspectRatio="xMidYMid slice"
+         aria-hidden="true">
+
+         <g fill="none"
+            stroke="#a7b7b3"
+            stroke-width="1.1"
+            opacity=".48">
+
+            <!-- Upper network -->
+            <path d="M0 65 L95 120 L180 55 L275 110 L370 40 L470 95 L570 35"/>
+            <path d="M95 120 L95 220 L185 275 L185 175 L275 110"/>
+            <path d="M180 55 L180 0 M275 110 L275 210 L370 265"/>
+            <path d="M370 40 L370 145 L470 195 L570 135"/>
+            <path d="M470 95 L470 195 L550 250"/>
+
+            <!-- Middle network -->
+            <path d="M0 310 L95 260 L185 315 L275 265 L370 315 L470 260 L600 320"/>
+            <path d="M95 220 L95 260 L95 360 L185 410"/>
+            <path d="M185 275 L185 315 L275 365 L370 315"/>
+            <path d="M275 210 L275 265 L275 365 L185 410"/>
+            <path d="M370 265 L370 315 L470 370 L470 260"/>
+            <path d="M470 195 L470 260 L570 135"/>
+
+            <!-- Lower network -->
+            <path d="M0 480 L95 535 L185 475 L275 535 L370 480 L470 540 L600 475"/>
+            <path d="M95 360 L95 535 L95 630 L185 680"/>
+            <path d="M185 410 L185 475 L185 575 L275 630"/>
+            <path d="M275 365 L275 535 L370 590 L370 480"/>
+            <path d="M370 315 L370 480 L470 430 L470 540"/>
+            <path d="M470 370 L470 430 L570 390"/>
+
+            <!-- Bottom network -->
+            <path d="M0 700 L95 650 L185 710 L275 650 L370 710 L470 650 L600 720"/>
+            <path d="M95 630 L95 735 L185 790 L185 710"/>
+            <path d="M185 575 L185 710 L275 790 L275 650"/>
+            <path d="M275 630 L275 790 L370 850"/>
+            <path d="M370 590 L370 710 L470 780 L470 650"/>
+            <path d="M470 540 L470 650 L570 600"/>
+         </g>
+
+         <!-- Subtle dashed connections -->
+         <g fill="none"
+            stroke="#b3b8c0"
+            stroke-width="1"
+            stroke-dasharray="5 7"
+            opacity=".3">
+            <path d="M95 120 L185 175"/>
+            <path d="M275 110 L370 145"/>
+            <path d="M185 410 L275 365"/>
+            <path d="M370 480 L470 430"/>
+            <path d="M95 630 L185 575"/>
+            <path d="M275 790 L370 850"/>
+         </g>
+
+         <!-- Network nodes -->
+         <g fill="#9bb1a9" opacity=".78">
+            <circle cx="0" cy="65" r="4"/>
+            <circle cx="95" cy="120" r="5"/>
+            <circle cx="180" cy="55" r="4"/>
+            <circle cx="275" cy="110" r="4"/>
+            <circle cx="370" cy="40" r="4"/>
+            <circle cx="470" cy="95" r="5"/>
+            <circle cx="570" cy="35" r="4"/>
+
+            <circle cx="95" cy="220" r="5"/>
+            <circle cx="185" cy="275" r="5"/>
+            <circle cx="275" cy="210" r="4"/>
+            <circle cx="370" cy="145" r="4"/>
+            <circle cx="470" cy="195" r="5"/>
+            <circle cx="550" cy="250" r="4"/>
+
+            <circle cx="0" cy="310" r="4"/>
+            <circle cx="95" cy="360" r="4"/>
+            <circle cx="185" cy="315" r="5"/>
+            <circle cx="275" cy="365" r="5"/>
+            <circle cx="370" cy="315" r="4"/>
+            <circle cx="470" cy="370" r="5"/>
+            <circle cx="600" cy="320" r="4"/>
+
+            <circle cx="95" cy="535" r="5"/>
+            <circle cx="185" cy="475" r="5"/>
+            <circle cx="275" cy="535" r="4"/>
+            <circle cx="370" cy="480" r="5"/>
+            <circle cx="470" cy="540" r="4"/>
+            <circle cx="600" cy="475" r="4"/>
+
+            <circle cx="95" cy="630" r="4"/>
+            <circle cx="185" cy="680" r="5"/>
+            <circle cx="275" cy="630" r="4"/>
+            <circle cx="370" cy="590" r="5"/>
+            <circle cx="470" cy="650" r="4"/>
+
+            <circle cx="0" cy="700" r="4"/>
+            <circle cx="95" cy="735" r="5"/>
+            <circle cx="185" cy="790" r="4"/>
+            <circle cx="275" cy="790" r="5"/>
+            <circle cx="370" cy="850" r="4"/>
+            <circle cx="470" cy="780" r="5"/>
+         </g>
+
+         <!-- Soft secondary nodes -->
+         <g fill="#d1d5d8" opacity=".35">
+            <circle cx="55" cy="90" r="8"/>
+            <circle cx="265" cy="115" r="7"/>
+            <circle cx="430" cy="155" r="9"/>
+            <circle cx="160" cy="245" r="7"/>
+            <circle cx="265" cy="365" r="8"/>
+            <circle cx="480" cy="430" r="8"/>
+            <circle cx="370" cy="590" r="9"/>
+            <circle cx="160" cy="680" r="7"/>
+            <circle cx="275" cy="790" r="8"/>
+         </g>
+
+      </svg>
+
+      <svg class="home__network-pattern home__network-pattern--right"
+      viewBox="0 0 600 900"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true">
+
+      <!-- Copy all the contents (g, paths, circles)
+            from your existing network SVG here -->
+               <g fill="none"
+            stroke="#a7b7b3"
+            stroke-width="1.1"
+            opacity=".48">
+
+            <!-- Upper network -->
+            <path d="M0 65 L95 120 L180 55 L275 110 L370 40 L470 95 L570 35"/>
+            <path d="M95 120 L95 220 L185 275 L185 175 L275 110"/>
+            <path d="M180 55 L180 0 M275 110 L275 210 L370 265"/>
+            <path d="M370 40 L370 145 L470 195 L570 135"/>
+            <path d="M470 95 L470 195 L550 250"/>
+
+            <!-- Middle network -->
+            <path d="M0 310 L95 260 L185 315 L275 265 L370 315 L470 260 L600 320"/>
+            <path d="M95 220 L95 260 L95 360 L185 410"/>
+            <path d="M185 275 L185 315 L275 365 L370 315"/>
+            <path d="M275 210 L275 265 L275 365 L185 410"/>
+            <path d="M370 265 L370 315 L470 370 L470 260"/>
+            <path d="M470 195 L470 260 L570 135"/>
+
+            <!-- Lower network -->
+            <path d="M0 480 L95 535 L185 475 L275 535 L370 480 L470 540 L600 475"/>
+            <path d="M95 360 L95 535 L95 630 L185 680"/>
+            <path d="M185 410 L185 475 L185 575 L275 630"/>
+            <path d="M275 365 L275 535 L370 590 L370 480"/>
+            <path d="M370 315 L370 480 L470 430 L470 540"/>
+            <path d="M470 370 L470 430 L570 390"/>
+
+            <!-- Bottom network -->
+            <path d="M0 700 L95 650 L185 710 L275 650 L370 710 L470 650 L600 720"/>
+            <path d="M95 630 L95 735 L185 790 L185 710"/>
+            <path d="M185 575 L185 710 L275 790 L275 650"/>
+            <path d="M275 630 L275 790 L370 850"/>
+            <path d="M370 590 L370 710 L470 780 L470 650"/>
+            <path d="M470 540 L470 650 L570 600"/>
+         </g>
+
+         <!-- Subtle dashed connections -->
+         <g fill="none"
+            stroke="#b3b8c0"
+            stroke-width="1"
+            stroke-dasharray="5 7"
+            opacity=".3">
+            <path d="M95 120 L185 175"/>
+            <path d="M275 110 L370 145"/>
+            <path d="M185 410 L275 365"/>
+            <path d="M370 480 L470 430"/>
+            <path d="M95 630 L185 575"/>
+            <path d="M275 790 L370 850"/>
+         </g>
+
+         <!-- Network nodes -->
+         <g fill="#9bb1a9" opacity=".78">
+            <circle cx="0" cy="65" r="4"/>
+            <circle cx="95" cy="120" r="5"/>
+            <circle cx="180" cy="55" r="4"/>
+            <circle cx="275" cy="110" r="4"/>
+            <circle cx="370" cy="40" r="4"/>
+            <circle cx="470" cy="95" r="5"/>
+            <circle cx="570" cy="35" r="4"/>
+
+            <circle cx="95" cy="220" r="5"/>
+            <circle cx="185" cy="275" r="5"/>
+            <circle cx="275" cy="210" r="4"/>
+            <circle cx="370" cy="145" r="4"/>
+            <circle cx="470" cy="195" r="5"/>
+            <circle cx="550" cy="250" r="4"/>
+
+            <circle cx="0" cy="310" r="4"/>
+            <circle cx="95" cy="360" r="4"/>
+            <circle cx="185" cy="315" r="5"/>
+            <circle cx="275" cy="365" r="5"/>
+            <circle cx="370" cy="315" r="4"/>
+            <circle cx="470" cy="370" r="5"/>
+            <circle cx="600" cy="320" r="4"/>
+
+            <circle cx="95" cy="535" r="5"/>
+            <circle cx="185" cy="475" r="5"/>
+            <circle cx="275" cy="535" r="4"/>
+            <circle cx="370" cy="480" r="5"/>
+            <circle cx="470" cy="540" r="4"/>
+            <circle cx="600" cy="475" r="4"/>
+
+            <circle cx="95" cy="630" r="4"/>
+            <circle cx="185" cy="680" r="5"/>
+            <circle cx="275" cy="630" r="4"/>
+            <circle cx="370" cy="590" r="5"/>
+            <circle cx="470" cy="650" r="4"/>
+
+            <circle cx="0" cy="700" r="4"/>
+            <circle cx="95" cy="735" r="5"/>
+            <circle cx="185" cy="790" r="4"/>
+            <circle cx="275" cy="790" r="5"/>
+            <circle cx="370" cy="850" r="4"/>
+            <circle cx="470" cy="780" r="5"/>
+         </g>
+
+         <!-- Soft secondary nodes -->
+         <g fill="#d1d5d8" opacity=".35">
+            <circle cx="55" cy="90" r="8"/>
+            <circle cx="265" cy="115" r="7"/>
+            <circle cx="430" cy="155" r="9"/>
+            <circle cx="160" cy="245" r="7"/>
+            <circle cx="265" cy="365" r="8"/>
+            <circle cx="480" cy="430" r="8"/>
+            <circle cx="370" cy="590" r="9"/>
+            <circle cx="160" cy="680" r="7"/>
+            <circle cx="275" cy="790" r="8"/>
+         </g>
+
+      </svg>
+
+
       <!-- =========================================
          SEASONAL HANGER
          EDIT THIS SECTION FOR EACH OCCASION
@@ -1473,13 +1711,13 @@
                         <!-- FESTIVAL TITLE: Edit this text -->
                         <h3 class="seasonal-greeting__title">
                               <!-- HAPPY NEW YEAR 2027 -->
-                               GOODBYE 2026
+                               GOODBYE -2026
                         </h3>
 
                         <!-- FESTIVAL MESSAGE: Edit this text -->
                         <p class="seasonal-greeting__message">
                               <!-- Here's to fresh starts and exciting possibilities. -->
-                               Celebrating the moments, lessons and milestones of 2026
+                               <!-- Celebrating the moments, lessons and milestones of 2026 -->
                         </p>
 
                      </div>

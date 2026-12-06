@@ -5037,3 +5037,226 @@ body {
     display: none !important;
   }
 }
+
+
+/* Comment DESKTOP HERO ZOOM for old page zoom values  */
+/* =========================================
+   DESKTOP HERO ZOOM
+   Zoom hero content only — not fixed UI
+========================================= */
+
+/* Large desktop: approximately Chrome 125% feel */
+@media screen and (min-width: 1440px) {
+    .home__content {
+        transform: scale(1.25);
+        transform-origin: center center;
+    }
+}
+
+/* Smaller desktop: prevent content from overflowing */
+@media screen and (min-width: 1024px) and (max-width: 1439px) {
+    .home__content {
+        transform: scale(1.1);
+        transform-origin: center center;
+    }
+}
+
+/* Slightly increase space between intro and profile card */
+
+@media screen and (min-width: 1440px) {
+    .home__image-wrapper.hero__visual {
+        left: 16px;
+    }
+}
+
+@media screen and (min-width: 1024px) and (max-width: 1439px) {
+    .home__image-wrapper.hero__visual {
+        left: 10px;
+    }
+}
+
+
+/* =========================================
+   DESKTOP HERO ZOOM — 140% REFERENCE
+========================================= */
+
+/* @media screen and (min-width: 1440px) {
+    .home__content {
+        transform: scale(1.35);
+        transform-origin: center center;
+    }
+}
+
+@media screen and (min-width: 1024px) and (max-width: 1439px) {
+    .home__content {
+        transform: scale(1.15);
+        transform-origin: center center;
+    }
+} */
+
+
+/* =========================================
+   DESKTOP HERO ZOOM END
+========================================= */
+
+
+/* =========================================
+   PROFILE CARD — ONE-TIME INTRO ANIMATION
+========================================= */
+
+/* Play once when the page loads */
+.hero__image-frame {
+    animation: hero-card-intro 1.2s
+        cubic-bezier(.22, 1, .36, 1);
+}
+
+@keyframes hero-card-intro {
+    0% {
+        opacity: 0;
+        transform: rotate(2.5deg) translateY(18px) scale(.96);
+    }
+
+    65% {
+        opacity: 1;
+        transform: rotate(0deg) translateY(-7px) scale(1.01);
+    }
+
+    100% {
+        opacity: 1;
+        transform: rotate(2.5deg) translateY(0) scale(1);
+    }
+}
+
+/* Respect accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+    .hero__image-frame {
+        animation: none !important;
+    }
+}
+
+
+
+
+/* =========================================
+   LEFT-SIDE NETWORK PATTERN
+========================================= */
+
+.home {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.home__network-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: clamp(300px, 4vw, 680px);
+    height: 100%;
+
+    z-index: 0;
+    pointer-events: none;
+
+    opacity: 0;
+
+    /* Fade into the background towards the right */
+    -webkit-mask-image: linear-gradient(
+        to right,
+        black 0%,
+        rgba(0, 0, 0, .85) 35%,
+        rgba(0, 0, 0, .4) 65%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        to right,
+        black 0%,
+        rgba(0, 0, 0, .85) 35%,
+        rgba(0, 0, 0, .4) 65%,
+        transparent 100%
+    );
+
+    animation: network-pattern-intro 2s ease-out .2s forwards;
+}
+
+/* Bring the network pattern in once */
+@keyframes network-pattern-intro {
+    from {
+        opacity: 0;
+        transform: translateX(-25px);
+    }
+
+    to {
+        opacity: .24;
+        transform: translateX(0);
+    }
+}
+
+/* Keep the hero content above the decoration */
+.home__container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Desktop only */
+@media screen and (max-width: 1023px) {
+    .home__network-pattern {
+        display: none;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .home__network-pattern {
+        animation: none;
+        opacity: .24;
+        transform: none;
+    }
+}
+
+/* RIGHT SIDE NETWORK PATTERN */
+
+.home__network-pattern--right {
+    left: auto;
+    right: 0;
+    width: clamp(20px, 7.6%, 720px);
+    height: 100%;
+
+    /* Mirror the artwork horizontally */
+    transform: scaleX(-1);
+
+    /* Fade towards the centre (left) */
+    -webkit-mask-image: linear-gradient(
+        to left,
+        black 0%,
+        rgba(0, 0, 0, .9) 45%,
+        rgba(0, 0, 0, .45) 72%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        to left,
+        black 0%,
+        rgba(0, 0, 0, .9) 45%,
+        rgba(0, 0, 0, .45) 72%,
+        transparent 100%
+    );
+}
+
+/* Separate entrance animation for right side */
+.home__network-pattern--right {
+    animation: network-pattern-right-intro 2s ease-out .4s forwards;
+}
+
+@keyframes network-pattern-right-intro {
+    from {
+        opacity: 0;
+        transform: translateX(35px) scaleX(-1);
+    }
+
+    to {
+        opacity: .25;
+        transform: translateX(0) scaleX(-1);
+    }
+}
