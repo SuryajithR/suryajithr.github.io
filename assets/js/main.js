@@ -569,7 +569,7 @@ if (aboutSection) {
       // printLine('  theme toggle  - Toggle current theme');
       // printLine('  dark          - Dark mode shortcut');
       // printLine('  light         - Light mode shortcut');
-      printLine('  theme, theme-dark, theme-light');
+      // printLine('  theme dark, theme light');
       // printLine('  theme dark');
       // printLine('  theme light');
       printLine('  theme-toggle');
